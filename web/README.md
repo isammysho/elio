@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ELIO Web
 
-## Getting Started
+The web application for **ELIO**, a personal API reliability agent. The frontend gives workspace owners a place to manage API missions, review monitoring activity, investigate incidents, and configure their workspace.
 
-First, run the development server:
+## Technology stack
+
+- **Next.js 16** with the App Router
+- **React 19**
+- **TypeScript**
+- **Tailwind CSS 4**
+- **Framer Motion** for interface animation
+- **Lucide React** for icons
+
+## Requirements
+
+- Node.js
+- npm
+
+## Getting started
+
+From the repository root, install the frontend dependencies:
+
+```bash
+cd web
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local development server. |
+| `npm run build` | Create an optimized production build. |
+| `npm start` | Start the production server. |
+| `npm run lint` | Run ESLint. |
 
-## Learn More
+## Main dashboard sections
 
-To learn more about Next.js, take a look at the following resources:
+- **Overview:** Review workspace monitoring activity and API health at a glance.
+- **API Missions:** Create and manage monitored APIs and their selected endpoints.
+- **History:** Review the chronological record of monitoring events and notifications.
+- **Settings:** Manage workspace preferences and connected notification options.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Backend connection
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The frontend works with ELIO's FastAPI backend, maintained in the repository root under `app/`.
 
-## Deploy on Vercel
+Run the backend separately when developing locally. See the root [README](../README.md) for backend installation, configuration, and startup instructions.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+web/
+├── app/
+│   ├── page.tsx
+│   ├── start/
+│   ├── dashboard/
+│   ├── components/
+│   └── globals.css
+├── public/
+├── package.json
+└── tsconfig.json
+```
+
+## Development notes
+
+- Keep frontend changes consistent with ELIO's shared visual identity and navigation.
+- Keep workspace-specific data and authenticated actions connected to the backend rather than treating frontend state as the source of truth.
+- Do not commit environment files, credentials, ELIO Keys, recovery phrases, or private workspace data.
