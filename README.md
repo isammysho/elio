@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ELIO
 
-## Getting Started
+**Your personal autonomous API reliability agent.**
 
-First, run the development server:
+ELIO monitors APIs, detects failures and response changes, investigates incidents, and keeps you informed.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What ELIO does
+
+- Discovers documented API endpoints through OpenAPI and Swagger specifications.
+- Monitors selected endpoints on a schedule.
+- Tracks HTTP status, response latency and JSON response structure.
+- Detects response schema changes.
+- Identifies availability and latency incidents.
+- Groups related incidents.
+- Generates evidence-based incident investigations and recommendations.
+- Sends incident and recovery notifications through Telegram.
+- Prepares incident reports for approval-gated GitHub publishing.
+- Stores monitoring history and incident state in SQLite.
+
+## Architecture
+
+- Python and FastAPI
+- SQLite for persistent state
+- HTTPX for API requests
+- Fly.io Sprites for persistent execution
+- Telegram Bot API for notifications
+- Fly Sprites connectors for external service access
+
+## Project structure
+
+```text
+app/
+  main.py
+  monitor.py
+  correlation.py
+  change_intelligence.py
+  incident_reports.py
+run_monitoring_cycle.py
+requirements.txt
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires Python 3.11 or newer.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Learn More
+Create a `.env` file for your own Telegram configuration:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+TELEGRAM_BOT_TOKEN=your_bot_token
+TELEGRAM_CHAT_ID=your_chat_id
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Never commit `.env`, credentials, database files or private monitoring data.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start the API:
 
-## Deploy on Vercel
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8080
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+API documentation is available at `/docs` while the server is running.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Current limitations
+
+- Incident investigation currently uses deterministic rules, not a fully autonomous AI reasoning engine.
+- API authentication and connector support are still being generalized.
+- Schema compatibility assessments are structural heuristics, not complete JSON Schema compatibility guarantees.
+- GitHub publishing requires explicit approval.
+- Production readiness and multi-user isolation require further work.
+
+## Project status
+
+ELIO is under active development. Features and interfaces may change.
+
+## Security
+
+Do not expose API credentials, Telegram tokens, connector credentials or private incident data in logs, issues or source control.
+
+## License
+
+To be determined.

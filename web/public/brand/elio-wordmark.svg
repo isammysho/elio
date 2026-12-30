@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64">
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="#7957e8"/>
+  <path d="M14 33c0-10 7-17 17-17 9 0 16 6 17 15H24c1 5 4 8 9 8 4 0 7-2 9-5l7 5c-4 7-10 10-17 10-11 0-18-7-18-16Z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="31" rx="7" ry="5" fill="#fff"/>
+  <circle cx="34" cy="31" r="2.5" fill="#7957e8"/>
+  <circle cx="50" cy="49" r="5" fill="#8ce5b6" stroke="#7957e8" stroke-width="2"/>
+  <text x="77" y="46" font-family="Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-2" fill="#25213b">elio</text>
+</svg>

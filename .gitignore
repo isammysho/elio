@@ -1,41 +1,84 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Secrets and environment
+.env
+.env.*
+!.env.example
+web/.env*
+!web/.env.example
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 
-# testing
-/coverage
+# Databases and private runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# Node and Next.js
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/.vercel/
 *.tsbuildinfo
 next-env.d.ts
+
+# Temporary files and backups
+*.bak
+*.backup
+*.broken-backup
+*.before-*
+*.pre-*
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local development backups
+backups/
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
+
+# Accidental empty files and local CSS backups
+web/eslint
+web/next
+web/web@0.1.0
+web/app/*.nav-backup
